@@ -3633,7 +3633,7 @@ const lvReplayCard=()=>`<div class="jf-glass gd-card lv-replay"><h2>🎬 Replay<
 /* ================= Weather extras: animated background, snow, daylight ================= */
 const fx={c:null,x:null,parts:[],mode:'',flash:0,next:0};
 function fxMode(){if(!WXD||!(CFG.weatherFx&&CFG.weatherFx.on!==false))return '';const c=WXD.c.weather_code;
-  if(c>=95)return 'storm';if((c>=71&&c<=77)||c===85||c===86)return 'snow';if((c>=51&&c<=67)||(c>=80&&c<=82))return 'rain';return ''}
+  if(c>=95)return 'storm';if((c>=51&&c<=67)||(c>=80&&c<=82))return 'rain';return ''}
 function fxInit(){fx.c=$('wxfx');fx.x=fx.c.getContext('2d');const rs=()=>{fx.c.width=innerWidth*devicePixelRatio;fx.c.height=innerHeight*devicePixelRatio};rs();addEventListener('resize',rs);requestAnimationFrame(fxLoop)}
 function fxSpawn(m){const W=fx.c.width,H=fx.c.height,d=devicePixelRatio;
   return m==='snow'?{x:Math.random()*W,y:Math.random()*-H,r:(1+Math.random()*2.6)*d,vy:(.4+Math.random()*.9)*d,vx:(Math.random()-.5)*.4*d,ph:Math.random()*6.28}
