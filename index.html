@@ -1342,7 +1342,7 @@ body.morn #mini{opacity:0!important}
 .cam-card{padding:calc(1.4*var(--u));flex:1;min-height:0;display:flex;flex-direction:column}
 @media (orientation:landscape){.cam-wrap{display:grid!important;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr}.cam-wrap>.cam-card:first-child{grid-row:1/3}.cam-wrap>.cam-card{min-width:0}}
 #hcBody{position:absolute;left:5%;right:5%;top:calc(11*var(--u));bottom:calc(4*var(--u));display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:calc(1.6*var(--u))}
-@media (orientation:landscape){#hcBody{grid-template-columns:repeat(3,1fr)}}
+@media (orientation:landscape){#hcBody{grid-template-columns:repeat(12,1fr)}#hcBody .hc-cam{grid-column:span 4}#hcBody:has(.hc-cam:nth-child(7):last-child) .hc-cam:nth-child(n+4){grid-column:span 3}}
 .hc-cam{position:relative;overflow:hidden;border-radius:calc(2*var(--u));background:#000;min-height:0}.hc-cam iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 .hc-cam b{position:absolute;left:calc(1.2*var(--u));bottom:calc(1.2*var(--u));z-index:2;background:rgba(10,14,24,.75);padding:calc(.5*var(--u)) calc(1.3*var(--u));border-radius:calc(1.2*var(--u));font-size:calc(2*var(--u));font-weight:600}
 .cam-frame{position:relative;flex:1;min-height:0;border-radius:calc(1.6*var(--u));overflow:hidden;background:#000}
@@ -4488,7 +4488,7 @@ function holidayNow(){
   return H.find(h=>t>=dayStart(h.from)&&t<=dayStart(h.to||h.day))||null;
 }
 const hfx={c:null,x:null,parts:[],k:'',last:0};
-const HOL_FX={halloween:{e:['🦇'],n:12,mode:'fly',size:[24,48],extra:{e:['👻','🎃'],n:4,mode:'rise',size:[26,44]}},christmas:{e:['❄'],n:60,mode:'fall',size:[8,18],color:'#fff'},newyear:{e:['✦','✧'],n:40,mode:'rise',size:[8,16],color:'#ffd84a'},
+const HOL_FX={halloween:{e:['🦇'],n:12,mode:'fly',size:[24,48],extra:{e:['👻','🎃'],n:4,mode:'rise',size:[26,44]}},newyear:{e:['✦','✧'],n:40,mode:'rise',size:[8,16],color:'#ffd84a'},
   valentines:{e:['💗','💕'],n:18,mode:'rise',size:[14,26]},stpat:{e:['☘️'],n:16,mode:'fall',size:[16,28]},easter:{e:['🌸','🌷'],n:16,mode:'fall',size:[14,24]},
   canada:{e:['🍁'],n:20,mode:'fall',size:[16,30]},thanksgiving:{e:['🍂','🍁'],n:18,mode:'fall',size:[16,28]},remembrance:null};
 function holSpawn(cfg,init){const W=hfx.c.width,H=hfx.c.height,d=devicePixelRatio,s=(cfg.size[0]+Math.random()*(cfg.size[1]-cfg.size[0]))*d;
